@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Awareness Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .warning-message {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .educational-content {
+            display: none;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .phishing-warning {
+            color: #d9534f;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>⚠️ Security Alert Demo ⚠️</h1>
+    
+    <div id="warningDiv" class="warning-message">
+        RELAX! You haven't been scammed or gifted anything.<br>
+        This is a demonstration for educational purposes.
+    </div>
+    
+    <div id="educationalDiv" class="educational-content">
+        <h2>📘 About QR Code Phishing (Quishing)</h2>
+        <p>Quishing is a type of phishing attack that uses QR codes to deceive victims.</p>
+        <p class="phishing-warning">⚠️ Security Tips:</p>
+        <ul>
+            <li>Never scan QR codes from unknown sources</li>
+            <li>Check URL destinations before visiting sites</li>
+            <li>Keep your device's security software updated</li>
+            <li>Be suspicious of unexpected QR codes</li>
+            <li>Use QR scanner apps that preview URLs</li>
+        </ul>
+        <p>This demonstration shows how malicious QR codes might behave to educate users about risks.</p>
+    </div>
+
+    <script>
+        // Array of random popup messages
+        const popupMessages = [
+            "Congratulations! You've won a prize!",
+            "URGENT: Update your account information",
+            "Free gift waiting for you - claim now!",
+            "Security alert: Suspicious activity detected",
+            "Click here to verify your identity",
+            "Your device is infected with malware - fix now!",
+            "Limited time offer - exclusive deal inside!",
+            "You have an important message from your bank"
+        ];
+
+        // Show random popups at intervals
+        function showRandomPopups() {
+            let popupCount = 0;
+            const maxPopups = 5;
+            
+            const popupInterval = setInterval(() => {
+                if (popupCount >= maxPopups) {
+                    clearInterval(popupInterval);
+                    return;
+                }
+                
+                // Select random message
+                const randomMessage = popupMessages[Math.floor(Math.random() * popupMessages.length)];
+                
+                // Show popup (using alert for simplicity)
+                alert(randomMessage);
+                
+                popupCount++;
+            }, 800); // Show popups every 800ms
+        }
+
+        // Show warning message after 5 seconds
+        function showWarningMessage() {
+            setTimeout(() => {
+                document.getElementById('warningDiv').style.display = 'block';
+                document.getElementById('educationalDiv').style.display = 'block';
+            }, 5000); // 5 seconds
+        }
+
+        // Initialize the demo
+        window.onload = function() {
+            showRandomPopups();
+            showWarningMessage();
+        };
+    </script>
+</body>
+</html>
